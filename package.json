@@ -1,0 +1,30 @@
+{
+  "name": "tickets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && node scripts/deploy.mjs",
+    "deploy:nobuild": "node scripts/deploy.mjs",
+    "deploy:dry": "node scripts/deploy.mjs --dry-run",
+    "deploy:force": "vite build && node scripts/deploy.mjs --force",
+    "deploy:rollback": "node scripts/deploy.mjs --rollback"
+  },
+  "dependencies": {
+    "vue": "^3.5.27",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.3",
+    "autoprefixer": "^10.4.24",
+    "basic-ftp": "^6.2.1",
+    "cli-progress": "^3.12.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.3.1"
+  },
+  "engines": { "node": "^20.19.0 || >=22.12.0" }
+}

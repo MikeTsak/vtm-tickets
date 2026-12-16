@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to deploy.config.json (gitignored) and fill in. Used by scripts/deploy.mjs. FTP account 'tickets' is created in Plesk with its home dir pinned to the tickets.attlarp.gr web root, so remoteDir is '/'.",
+  "host": "attlarp.gr",
+  "port": 21,
+  "user": "tickets",
+  "password": "",
+  "secure": true,
+  "tlsStrict": false,
+  "remoteDir": "/",
+  "siteUrl": "https://tickets.attlarp.gr/"
+}

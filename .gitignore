@@ -1,0 +1,4 @@
+node_modules/
+dist/
+deploy.config.json
+.deploy-manifest.json
