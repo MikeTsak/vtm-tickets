@@ -1,25 +1,25 @@
 /** @type {import('tailwindcss').Config} */
+// The attlarp.gr ground (black with a red cast) and its two lights. Amber: the floodlit Acropolis, the real world
+// (where, when, how much). Neon red: the glow in the dioramas, the fiction (the Keeper's letter).
 export default {
-  darkMode: "class",
-  content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
+  content: ['./index.html', './src/**/*.{vue,js}'],
   theme: {
     extend: {
       colors: {
-        primary: "#d41121",
-        "primary-dark": "#8a0b16",
-        "background-light": "#f8f6f6",
-        "background-dark": "#181112",
-        "surface-dark": "#221012",
-        gold: "#c5a059", // From Setting page
-        "text-muted": "#b99d9f", // From Setting page
+        night: '#0e0809',
+        panel: '#1a1012',
+        line: '#35201f',
+        lamp: '#e2a54a',
+        'lamp-dark': '#a97722',
+        velvet: '#d1243a',
+        ink: '#ece5d8',
+        dim: '#a08f8c',
       },
       fontFamily: {
-        display: ["Be Vietnam Pro", "sans-serif"],
-        serif: ["Noto Serif", "serif"], // From Storytellers
-        gallery: ["Manrope", "sans-serif"], // From Gallery
-        tech: ["Space Grotesk", "sans-serif"], // From Setting
+        sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif'],
+        letter: ['Noto Serif', 'Georgia', 'serif'],
       },
     },
   },
   plugins: [],
-};
+}

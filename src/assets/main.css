@@ -4,13 +4,30 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  body { @apply bg-night text-ink font-sans antialiased; }
   input, select, textarea { color-scheme: dark; }
+  :focus-visible { outline: 2px solid theme('colors.lamp'); outline-offset: 2px; }
 }
 
 @layer components {
-  .att-card { @apply rounded-xl border border-[#39282a] bg-surface-dark; }
-  .att-label { @apply text-[11px] font-bold uppercase tracking-[0.2em] text-text-muted; }
-  .att-input { @apply w-full rounded-lg border border-[#39282a] bg-[#181112] px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary; }
-  .att-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40; }
-  .att-btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#39282a] px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:border-primary hover:text-primary; }
+  /* the real night: facts you act on */
+  .fact { @apply text-[11px] font-bold uppercase tracking-[0.22em] text-lamp; }
+  /* the fiction */
+  .fiction { @apply text-[11px] font-bold uppercase tracking-[0.22em] text-velvet; }
+  .field { @apply w-full border-0 border-b border-line bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-dim/60 focus:border-lamp focus:outline-none focus:ring-0; }
+  .btn { @apply inline-flex items-center justify-center gap-2 bg-lamp px-6 py-3.5 text-sm font-bold text-night transition-colors hover:bg-[#f3bd63] disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-line { @apply inline-flex items-center justify-center gap-2 border border-line px-4 py-2.5 text-sm text-ink transition-colors hover:border-lamp hover:text-lamp disabled:opacity-40; }
+  .rule { @apply border-t border-line; }
+
+  /* kept for the legal / login / list pages */
+  .att-card { @apply border border-line bg-panel; }
+  .att-label { @apply fact; }
+  .att-input { @apply w-full border border-line bg-night px-3 py-2.5 text-sm text-ink placeholder:text-dim/60 focus:border-lamp focus:outline-none; }
+  .att-btn { @apply btn; }
+  .att-btn-ghost { @apply btn-line; }
+}
+
+@media print {
+  nav, footer, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
 }

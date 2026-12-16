@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /order/
+Disallow: /return
+Disallow: /mine
+Disallow: /login
+
+Sitemap: https://tickets.attlarp.gr/sitemap.xml

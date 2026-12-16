@@ -7,7 +7,7 @@ loadSession()
 </script>
 
 <template>
-  <main class="bg-background-dark min-h-screen flex flex-col">
+  <main class="flex min-h-screen flex-col">
     <NavBar />
     <div class="flex-grow">
       <RouterView />

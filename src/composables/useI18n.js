@@ -33,6 +33,14 @@ export function useI18n() {
   }
   const tag = () => (locale.value === 'el' ? 'el-GR' : 'en-GB')
   const date = (d, opts = { dateStyle: 'full', timeStyle: 'short' }) => new Intl.DateTimeFormat(tag(), { timeZone: 'Europe/Athens', ...opts }).format(new Date(d))
+  // the pieces the big date is built from, on the Athens clock
+  const parts = (d) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat(tag(), {
+      timeZone: 'Europe/Athens', day: 'numeric', month: 'short', weekday: 'long', hour: '2-digit', minute: '2-digit', year: 'numeric', hourCycle: 'h23',
+    }).formatToParts(new Date(d)).map((x) => [x.type, x.value]))
+    return { day: p.day, month: p.month.replace('.', ''), weekday: p.weekday, time: `${p.hour}:${p.minute}`, year: p.year }
+  }
+  const short = (d) => new Intl.DateTimeFormat(tag(), { timeZone: 'Europe/Athens', day: '2-digit', month: '2-digit', year: '2-digit' }).format(new Date(d))
   const money = (cents) => new Intl.NumberFormat(tag(), { style: 'currency', currency: 'EUR' }).format(cents / 100)
-  return { t, locale, setLocale, date, money }
+  return { t, locale, setLocale, date, money, parts, short }
 }
