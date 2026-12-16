@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  input, select, textarea { color-scheme: dark; }
+}
+
+@layer components {
+  .att-card { @apply rounded-xl border border-[#39282a] bg-surface-dark; }
+  .att-label { @apply text-[11px] font-bold uppercase tracking-[0.2em] text-text-muted; }
+  .att-input { @apply w-full rounded-lg border border-[#39282a] bg-[#181112] px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary; }
+  .att-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40; }
+  .att-btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#39282a] px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:border-primary hover:text-primary; }
+}
