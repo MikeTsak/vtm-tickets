@@ -108,7 +108,7 @@ const STRIP = [1, 2, 3, 4]
             </RouterLink>
           </div>
         
-        <ArchPhoto :src="next.is_elysium ? '/img/arch-columns.webp' : '/img/arch-past.webp'" :pos="next.is_elysium ? '55% 35%' : '84% 45%'" :tone="next.is_elysium ? 'neon' : 'sepia'" :alt="next.title" class="order-first mx-auto md:order-none md:col-span-2 lg:col-span-1 lg:order-last" />
+        <ArchPhoto :src="next.is_elysium ? '/img/arch-columns.webp' : '/img/arch-past.webp'" :pos="next.is_elysium ? '55% 35%' : '84% 45%'" :tone="next.is_elysium ? 'neon' : 'sepia'" :alt="next.title" class="mx-auto md:col-span-2 lg:col-span-1 lg:order-last" />
       </section>
       </LampPhoto>
 

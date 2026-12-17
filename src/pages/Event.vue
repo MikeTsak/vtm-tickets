@@ -195,7 +195,7 @@ async function submit() {
           <p class="fiction">{{ t('event.letter') }}</p>
 
           <!-- invited: the envelope from our own table opens, then the letter -->
-          <img v-if="letterState === 'open'" src="/img/envelope.webp" alt="" class="envelope opening mt-6 w-full max-w-md" />
+          <div v-if="letterState === 'open'" class="overflow-hidden"><img src="/img/envelope.webp" alt="" class="envelope opening mt-6 w-full max-w-md" /></div>
           <div v-if="letterState === 'open'" class="letter mt-5">
             <h2 v-if="letter.invitation.name" class="font-letter text-3xl text-velvet">{{ letter.invitation.name }}</h2>
             <p v-if="letter.invitation.location" class="mt-1 font-letter italic text-dim">{{ letter.invitation.location }}</p>

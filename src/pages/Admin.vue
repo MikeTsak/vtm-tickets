@@ -1,8 +1,9 @@
 <script setup>
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { api, apiUrl, ApiError, session } from '../api'
 import { useI18n } from '../composables/useI18n'
 import { useSeo } from '../composables/useSeo'
+import DoorScanner from '../components/DoorScanner.vue'
 
 const { t, money, parts, short } = useI18n()
 useSeo({ title: 'Athens Through Time', description: 'Athens Through Time tickets', path: '/admin', noindex: true })
@@ -109,39 +110,6 @@ async function addType(ev) {
   } catch (e) { fail(e) }
 }
 
-// ---- door
-const code = ref('')
-const verdict = ref(null)
-const video = ref(null)
-const scanning = ref(false)
-const hasDetector = typeof window !== 'undefined' && 'BarcodeDetector' in window
-let stream = null
-let stop = false
-async function check(c) {
-  try { verdict.value = await api('/api/admin/tickets/checkin', { method: 'POST', body: { code: c } }) } catch (e) { fail(e) }
-}
-const submitCode = async () => { await check(code.value); code.value = '' }
-async function startScan() {
-  scanning.value = true; stop = false
-  stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-  video.value.srcObject = stream
-  await video.value.play()
-  const detector = new window.BarcodeDetector({ formats: ['qr_code'] })
-  let last = ''
-  const tick = async () => {
-    if (stop) return
-    try {
-      const [hit] = await detector.detect(video.value)
-      if (hit && hit.rawValue !== last) { last = hit.rawValue; await check(hit.rawValue); setTimeout(() => { last = '' }, 3000) }
-    } catch { /* a frame without a code */ }
-    setTimeout(tick, 250)
-  }
-  tick()
-}
-function stopScan() { stop = true; scanning.value = false; stream?.getTracks().forEach((x) => x.stop()) }
-onBeforeUnmount(stopScan)
-const verdictTone = { ok: 'border-lamp text-lamp', already: 'border-dim text-ink', unknown: 'border-velvet text-velvet', void: 'border-velvet text-velvet' }
-
 // ---- attendance: every active character, one tap for present / absent
 const people = ref([])
 const peopleBusy = ref(false)
@@ -199,7 +167,7 @@ const TABS = ['night', 'people', 'ledger', 'setup', 'door', 'mail']
     </div>
 
     <!-- the nights, by date -->
-    <div v-if="tab === 'night' || tab === 'setup' || tab === 'people'" class="mt-8 flex gap-1 overflow-x-auto pb-2">
+    <div v-if="tab === 'night' || tab === 'setup' || tab === 'people' || tab === 'door'" class="mt-8 flex gap-1 overflow-x-auto pb-2">
       <button v-for="ev in nightsByDate" :key="ev.id" class="shrink-0 border px-4 py-2 text-left" :class="ev.id === selected ? 'border-lamp' : 'border-line hover:border-dim'" @click="selected = ev.id">
         <span class="block text-xl font-black tabular-nums" :class="isPast(ev) ? 'text-dim' : 'text-lamp'">{{ parts(ev.starts_at).day }} {{ parts(ev.starts_at).month }}</span>
         <span class="block max-w-[11rem] truncate text-xs text-dim">{{ ev.title }}</span>
@@ -364,22 +332,10 @@ const TABS = ['night', 'people', 'ledger', 'setup', 'door', 'mail']
     </section>
 
     <!-- DOOR -->
-    <section v-if="tab === 'door'" class="mt-8 max-w-xl">
-      <h2 class="fact">{{ t('admin.doorTitle') }}</h2>
-      <form class="mt-4 flex gap-3" @submit.prevent="submitCode">
-        <input v-model="code" class="field font-mono text-2xl uppercase tracking-[0.25em]" :placeholder="t('admin.code')" maxlength="14" autocapitalize="characters" autocomplete="off" />
-        <button class="btn" :disabled="!code">{{ t('admin.check') }}</button>
-      </form>
-      <div class="mt-5">
-        <button v-if="hasDetector && !scanning" class="btn-line" @click="startScan"><i class="fa-solid fa-camera"></i>{{ t('admin.scan') }}</button>
-        <button v-else-if="scanning" class="btn-line" @click="stopScan"><i class="fa-solid fa-stop"></i>{{ t('admin.stop') }}</button>
-        <p v-else class="text-sm text-dim">{{ t('admin.noCamera') }}</p>
-        <video v-show="scanning" ref="video" class="mt-4 w-full border border-line" playsinline muted></video>
-      </div>
-      <div v-if="verdict" class="mt-6 border-l-4 py-4 pl-5" :class="verdictTone[verdict.result]" role="status">
-        <p class="text-5xl font-black">{{ t(`admin.result.${verdict.result}`) }}</p>
-        <p v-if="verdict.name" class="mt-2 text-lg text-ink">{{ verdict.name }} · {{ verdict.type }}</p>
-      </div>
+    <section v-if="tab === 'door' && night" class="mt-8">
+      <h2 class="font-letter text-3xl">{{ night.title }}</h2>
+      <p class="mb-6 mt-1 text-dim">{{ t('admin.doorFor') }}</p>
+      <DoorScanner :night="night" @scanned="load" />
     </section>
 
     <!-- EMAIL -->
